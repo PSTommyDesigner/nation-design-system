@@ -1,7 +1,7 @@
 {
   "name": "nation-design-system",
-  "version": "1.0.0",
-  "description": "Nation Group Thailand Design System token pipeline",
+  "version": "0.1.0",
+  "description": "Nation Group Thailand Design System: React components, design tokens and Storybook",
   "type": "module",
   "scripts": {
     "tokens:pull": "node scripts/figma-to-tokens.mjs",
@@ -10,6 +10,9 @@
     "tokens:clean": "node scripts/clean-selfref.mjs",
     "tokens:verify": "node scripts/verify-figma-sync.mjs",
     "typecheck": "tsc --noEmit",
+    "build:entry": "node scripts/generate-entry.mjs",
+    "verify:entry": "node scripts/generate-entry.mjs --check",
+    "verify:package": "node scripts/check-package.mjs",
     "tokens:sync": "npm run tokens:pull && npm run tokens:build",
     "tokens:push": "node scripts/tokens-to-figma.mjs",
     "worklog:new": "node scripts/worklog-new.mjs",
@@ -51,7 +54,33 @@
     "vite": "^8.3.4"
   },
   "peerDependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PSTommyDesigner/nation-design-system.git"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./components/*": {
+      "types": "./dist/components/*/index.d.ts",
+      "import": "./dist/components/*/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./typography.css": "./dist/typography.css",
+    "./package.json": "./package.json"
   }
 }

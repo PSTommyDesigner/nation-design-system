@@ -37,6 +37,8 @@ status: "active"
 - [ ] แก้ `.dsds.yaml` หรือ component ที่มี spec: `node scripts/check-dsds.mjs` ผ่าน
 - [ ] เนื้อหาที่ดึงจาก Figma ให้รันสคริปต์ดึงใหม่ เช่น `npm run figma:atom-doc -- <หน้า>` ห้ามแก้ JSON ด้วยมือ
 - [ ] ไฟล์ที่แก้ไม่มี em dash
+- [ ] แก้สิ่งที่กระทบแพ็กเกจ (`files` หรือ `exports` ใน package.json, ขั้น build, โฟลเดอร์ใหม่): `npm run verify:package` ผ่าน **ข้อมูลบริษัทและเอกสารภายในห้ามหลุดออกไปกับแพ็กเกจเด็ดขาด** (ผู้ใช้สั่ง 2026-11-27) ของที่ publish แล้วลบคืนไม่ได้
+- [ ] เพิ่มหรือลบ component: `npm run verify:entry` ผ่าน ถ้าไม่ตรงให้รัน `npm run build:entry`
 - [ ] แก้ `candidates/`: `npm run verify:candidates` ผ่าน และ Pull Request ของ candidate แตะเฉพาะ `candidates/` ไม่ปนไฟล์อื่น
 
 ## 3. Storybook

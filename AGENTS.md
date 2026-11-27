@@ -46,5 +46,7 @@ The full list for the end of a task, across Figma, code, Storybook, GitHub and t
 - Values were read from the real source, not guessed from a token name, and checked with a screenshot
 - Code edits: `npm run typecheck` shows 0 errors, and the gates in `components/AGENTS.md` or `tokens/AGENTS.md` pass
 - `.dsds.yaml` edits: `node scripts/check-dsds.mjs` passes
+- Anything that changes what the package ships (`package.json` files or exports, the build, a new folder): `npm run verify:package` passes. It fails when a file outside `dist/` would be published. Company material, internal docs and project rules MUST NOT leave this repo in a package (set by the user 2026-11-27). What is published cannot be unpublished, so the gate is the control, not care
+- `components/` added or removed: `npm run verify:entry` passes, so the package entry `index.ts` matches the folders. Rebuild it with `npm run build:entry`
 - `candidates/` edits: `npm run verify:candidates` passes. A component the system doesn't have is proposed there, never built in `components/`. Rules: `candidates/AGENTS.md`, in Thai `docs/rules/component-candidate.md`
 - End with a summary: what you did, files changed, components and tokens used (say which are beta), and the sync step still needed
