@@ -18,7 +18,7 @@ description: >-
 
 metadata:
   owner: Nation Design System team
-  updated: {date: 2026-10-28}
+  updated: {date: 2026-11-27}
   tags: [data]
   status: {status: beta}
   # The 18 cell components on page 28, read from Figma 2026-10-27, currency and index added 2026-10-28
@@ -95,6 +95,23 @@ sections:
         checkedBy: manual
       - level: must-not
         statement: Set a fixed row height. Every cell grows with its content, from 40 to 70 pixels.
+        checkedBy: manual
+      - level: must
+        statement: >-
+          Make a whole row clickable with stretchToRow on the column that already holds a link, not with a click
+          handler on the tr (decided by the user 2026-11-27, from the ATS candidate table-row-click). The link's hit
+          area stretches over the row, so the keyboard works by itself, right click opens a new tab, and a screen
+          reader gets a real link. One column per table, and a row disabled by isRowDisabled does not stretch.
+        checkedBy: manual
+      - level: must-not
+        statement: >-
+          Put an onClick on the tr, or turn the table into an ARIA grid, just so a row can be clicked.
+          A row with only a handler is not a control to a screen reader and needs its own keyboard code.
+        checkedBy: manual
+      - level: should-not
+        statement: >-
+          Use stretchToRow on a table whose values people copy. The stretched hit area sits over the text,
+          so selecting text in the row stops working.
         checkedBy: manual
       - level: must-not
         statement: >-

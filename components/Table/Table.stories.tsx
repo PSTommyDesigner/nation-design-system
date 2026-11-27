@@ -217,3 +217,41 @@ export const GoodAndBad: Story = {
     </DoDont>
   ),
 }
+
+// ── แถวที่กดได้ทั้งแถว ──────────────────────────────────────
+export const StretchToRow: Story = {
+  tags: ['!dev'],
+  name: 'กดได้ทั้งแถว',
+  parameters: {
+    docs: {
+      section: 'สถานะ',
+      description: {
+        story:
+          'ใส่ stretchToRow ที่คอลัมน์ที่มีลิงก์อยู่ ลิงก์จะยืดพื้นที่กดคลุมทั้งแถว กดตรงไหนของแถวก็เปิดหน้าเดียวกัน ' +
+          'สิ่งที่กดได้คือลิงก์จริง ไม่ใช่ตัวแถว คีย์บอร์ดจึงใช้ได้เอง คลิกขวาเปิดแท็บใหม่ได้ และโปรแกรมอ่านหน้าจอได้ลิงก์จริง ' +
+          'ของที่กดได้ในเซลอื่น เช่น ปุ่มสั่งงานท้ายแถว ยังกดได้ตามปกติ ไม่ชนกับพื้นที่ที่ยืดมา ' +
+          'แถวที่ปิดใช้งานไม่ยืด และข้อแลกคือผู้ใช้จะคัดลอกข้อความในแถวไม่ได้ ตารางที่ต้องคัดลอกค่าอย่าเปิด flag นี้',
+      },
+    },
+  },
+  render: () => (
+    <Table<Row>
+      caption="นักข่าว กดที่แถวเพื่อเปิดประวัติ"
+      data={ROWS}
+      getRowId={(r) => r.id}
+      isRowDisabled={(r) => r.status === 'suspended'}
+      columns={[
+        {
+          id: 'name',
+          header: 'ชื่อ',
+          rowHeader: true,
+          stretchToRow: true,
+          render: (r) => <LinkButton size="sm" href={`#/reporter/${r.id}`}>{r.name}</LinkButton>,
+        },
+        { id: 'team', header: 'โต๊ะข่าว', accessor: (r) => r.team },
+        { id: 'views', header: 'ยอดดู', accessor: (r) => r.views.toLocaleString('th-TH'), variant: 'number' },
+        { id: 'action', header: 'จัดการ', variant: 'action', render: (r) => <IconButton icon="more-vert" label={`จัดการ ${r.name}`} family="neutral" hierarchy="tertiary" size="sm" /> },
+      ]}
+    />
+  ),
+}

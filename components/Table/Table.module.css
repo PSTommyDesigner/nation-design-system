@@ -262,3 +262,38 @@
 @media (prefers-reduced-motion: reduce) {
   .row { transition: none; }
 }
+
+/* ── แถวที่กดได้ทั้งแถว (stretchToRow) ──────────────────────
+   เพิ่ม 2026-11-27 ตามคำขอ candidate table-row-click ของ ATS ผู้ใช้เลือกแบบยืดลิงก์ 2026-11-27
+
+   วิธีนี้ไม่ทำให้ tr เป็นสิ่งที่กดได้ แต่ยืดพื้นที่กดของลิงก์จริงในเซลหนึ่งให้คลุมทั้งแถว
+   โปรแกรมอ่านหน้าจอจึงได้ลิงก์จริง คีย์บอร์ดใช้ได้เอง และไม่ต้องเปลี่ยนตารางเป็น ARIA grid
+   ที่มา https://www.oidaisdes.org/blog/table-with-clickable-rows/ ซึ่งอ้างบทความของ Adrian Roselli */
+.row[data-stretch='true'] { position: relative; }
+
+/* ลิงก์ต้องไม่เป็นกล่องอ้างอิงตำแหน่งเอง ไม่งั้นพื้นที่ที่ยืดจะคลุมแค่ตัวลิงก์ ไม่ถึงขอบแถว
+   LinkButton ตั้ง position: relative ไว้ที่ตัวเอง จึงต้องถอนเฉพาะในเซลที่ยืด
+   ถ้าวันหนึ่ง LinkButton มีลูกที่วางด้วยตำแหน่งสัมบูรณ์ ต้องกลับมาทบทวนบรรทัดนี้ */
+.row[data-stretch='true'] .stretchCell :is(a, button) { position: static; }
+
+/* พื้นที่ที่ยืดออกมาเป็นของลิงก์ในเซล ไม่ใช่ของเซล เซลจึงต้องไม่เป็นกล่องอ้างอิงตำแหน่งเอง */
+.row[data-stretch='true'] .stretchCell :is(a, button)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* ของที่กดได้ในเซลอื่น เช่น Dropdown ช่องติ๊ก หรือปุ่มสั่งงาน ต้องอยู่เหนือพื้นที่ที่ยืดมา ไม่งั้นกดไม่โดน
+   ยกเฉพาะตัวที่กดได้ ไม่ยกทั้งเซล เพราะเซลที่ถูกยกจะบังพื้นที่ที่ยืดไว้ทั้งช่องจนกดแถวไม่ได้ */
+.row[data-stretch='true'] > :not(.stretchCell) :is(a, button, input, select, textarea, [tabindex]) {
+  position: relative;
+  z-index: 2;
+}
+
+/* ทั้งแถวเปลี่ยนสีตอนลิงก์ถูกโฟกัสด้วยคีย์บอร์ด ให้เห็นว่ากำลังอยู่แถวไหน
+   วงแหวนโฟกัสยังเป็นของลิงก์ตามเดิม ตรงนี้แค่บอกขอบเขตของแถว
+   ใช้ :has เพราะ :focus-within จะติดตอนโฟกัสของอื่นในแถว เช่น Dropdown ซึ่งไม่ใช่การโฟกัสแถว */
+.row[data-stretch='true']:has(.stretchCell :is(a, button):focus-visible) {
+  background: var(--ntg-color-background-general-primary-hover);
+}

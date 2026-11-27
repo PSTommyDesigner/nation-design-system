@@ -11,6 +11,9 @@
  * ⚠️ ความสูงแถวไม่มี token โดยตั้งใจ (tokens/scale/table.mjs)
  *    เซลทุกชนิดสูงตามเนื้อหาข้างใน ตั้งแต่ 40 ถึง 70 พิกเซล ห้ามตั้งความสูงตายตัว
  *
+ * ⚠️ แถวที่กดได้ทั้งแถวใช้ stretchToRow ที่คอลัมน์ที่มีลิงก์อยู่ (เพิ่ม 2026-11-27 จากคำขอของ ATS)
+ *    ห้ามใส่ onClick ที่ tr เอง และห้ามทำ tr เป็น ARIA grid เพียงเพื่อให้แถวกดได้
+ *
  * ⚠️ ช่องติ๊กเลือกแถวใช้ Checkbox ของระบบ ห้ามเขียนช่องติ๊กเอง
  *    ขนาด sm ตรงกับ select-table-cell ที่ผูก checkbox/size/sm ไว้ในไฟล์ออกแบบ
  *
@@ -80,6 +83,20 @@ export interface TableColumn<T> {
    * ควรมีคอลัมน์เดียวต่อตาราง และเป็นคอลัมน์ที่ระบุตัวแถวได้ เช่น ชื่อคน
    */
   rowHeader?: boolean;
+  /**
+   * ยืดพื้นที่กดของลิงก์หรือปุ่มในเซลนี้ให้คลุมทั้งแถว กดตรงไหนของแถวก็ได้ (ผู้ใช้ตัดสิน 2026-11-27)
+   *
+   * ⚠️ เซลนี้ต้องมีลิงก์หรือปุ่มจริงอยู่ข้างใน เช่น LinkButton ไม่ใช่ข้อความเปล่า
+   *    เพราะสิ่งที่กดได้คือลิงก์ตัวนั้น ไม่ใช่ตัวแถว โปรแกรมอ่านหน้าจอจึงได้ลิงก์จริง
+   *    คีย์บอร์ดใช้ได้เอง และคลิกขวาเปิดแท็บใหม่ได้ ต่างจากการใส่ตัวจับการกดที่แถว
+   *
+   * ⚠️ ใส่ได้คอลัมน์เดียวต่อตาราง ถ้าใส่หลายคอลัมน์พื้นที่กดจะทับกันเอง
+   *    และแถวที่ปิดใช้งาน (isRowDisabled) ไม่ยืด
+   *
+   * ⚠️ ข้อแลก ผู้ใช้จะเลือกคัดลอกข้อความในแถวไม่ได้ เพราะพื้นที่กดคลุมทับข้อความอยู่
+   *    ถ้าตารางนั้นผู้ใช้ต้องคัดลอกค่า อย่าเปิด flag นี้
+   */
+  stretchToRow?: boolean;
 }
 
 export interface TableProps<T>
@@ -244,6 +261,15 @@ export function Table<T>({
   };
 
   const hasWidths = columns.some((column) => column.width !== undefined);
+  // เตือนตอนพัฒนาเมื่อใส่ stretchToRow หลายคอลัมน์ พื้นที่กดจะทับกันเองจนกดคอลัมน์หลังไม่โดน
+  if (process.env.NODE_ENV !== 'production') {
+    const stretched = columns.filter((column) => column.stretchToRow);
+    if (stretched.length > 1) {
+      console.warn(`[Table] stretchToRow ใส่ได้คอลัมน์เดียวต่อตาราง ตอนนี้ใส่ ${stretched.length} คอลัมน์ คือ ${stretched.map((c) => c.id).join(' ')}`);
+    }
+  }
+
+  const hasStretch = columns.some((column) => column.stretchToRow);
   const totalColumns = columns.length + (selectable ? 1 : 0);
 
   // พื้นที่ที่เลื่อนได้ต้องมีชื่อกำกับถึงจะประกาศเป็น region ได้ ไม่มีชื่อก็ให้โฟกัสได้อย่างเดียว
@@ -365,6 +391,7 @@ export function Table<T>({
                   className={styles.row}
                   data-selected={isSelected ? 'true' : undefined}
                   data-disabled={disabled ? 'true' : undefined}
+                  data-stretch={hasStretch && !disabled ? 'true' : undefined}
                 >
                   {selectable ? (
                     <td className={[styles.cell, styles.selectCell].join(' ')}>
@@ -384,10 +411,13 @@ export function Table<T>({
                     const align = column.align ?? defaultAlign(variant);
                     // เซลไอคอนกับเซลปุ่มสั่งงานมีลูกเรียงกันอยู่แล้วในไฟล์ออกแบบ จึงเปิด inline ให้เอง
                     const inline = column.inline ?? (variant === 'icon' || variant === 'action');
+                    // แถวที่ปิดใช้งานไม่ยืดพื้นที่กด ของที่กดไม่ได้ไม่ควรมีพื้นที่กดใหญ่ขึ้น
+                    const stretch = (column.stretchToRow ?? false) && !disabled;
                     const cellClass = [
                       styles.cell,
                       VARIANT_CLASS[variant],
                       ALIGN_CLASS[align],
+                      stretch ? styles.stretchCell : null,
                     ]
                       .filter(Boolean)
                       .join(' ');
