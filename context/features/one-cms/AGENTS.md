@@ -77,7 +77,7 @@
   - Below 1024: the header menu moves to a horizontally scrolling row under the logo with the avatar beside the logo, the reporter table scrolls horizontally inside its box
   - Below 768: ranking cards in 1 column, the filters stacked, the category tags in one horizontally scrolling row, side padding 16 (`size-space-s2-sm`) instead of 24
 - Every group of cards on the Dashboard MUST be 24 apart in both directions (`size-space-s2-lg`): the ranking cards (rows were 16) (set by the user 2026-11-13)
-- NEEDS CLARIFICATION: a real collapsible menu for the header on mobile needs a new ntgds component. Until then the menu scrolls sideways
+- A real collapsible menu for the header on mobile needs a new ntgds component. It is registered as the candidate `collapsible-menu` (2026-11-27), still proposed. Until it exists the menu scrolls sideways
 - NEEDS CLARIFICATION: does a week start on Monday, or is it the last 7 days. The same question for month and year
 - NEEDS CLARIFICATION: does "not published yet" include drafts, items waiting for review and scheduled items, or only some of them
 - NEEDS CLARIFICATION: does the number of news items count only news, or also articles, PR, videos and galleries

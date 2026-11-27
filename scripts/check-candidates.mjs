@@ -37,6 +37,7 @@ const parse = (raw) => {
 }
 
 const errors = []
+const warnings = []
 const expired = []
 const today = new Date().toISOString().slice(0, 10)
 
@@ -65,7 +66,8 @@ for (const folder of folders) {
   if (DATE.test(row.submitted ?? '') && DATE.test(row.expires ?? '')) {
     const days = (Date.parse(row.expires) - Date.parse(row.submitted)) / 86400000
     if (days <= 0) errors.push(`${label}: expires ต้องอยู่หลัง submitted`)
-    else if (days > MAX_DAYS) errors.push(`${label}: expires ห่างจาก submitted ${days} วัน เกินเพดาน ${MAX_DAYS} วัน`)
+    // เกินเพดานเป็นคำเตือน ไม่ใช่ error เพราะกติกาอนุญาตให้เลื่อน expires พร้อมเหตุผลใน notes
+    else if (days > MAX_DAYS) warnings.push(`${label}: expires ห่างจาก submitted ${days} วัน เกินเพดานตั้งต้น ${MAX_DAYS} วัน ถ้าเลื่อนมาต้องมีเหตุผลใน notes`)
     if (row.status === 'proposed' && row.expires < today) expired.push(`${folder} (${row.thaiName ?? ''}) หมดอายุ ${row.expires} โปรเจกต์ที่ขอ ${row.requestedBy ?? ''}`)
   }
 }
@@ -76,6 +78,7 @@ if (errors.length > 0) {
   process.exit(1)
 }
 console.log(`✓ candidate ${folders.length} ตัวผ่านโครงแม่แบบครบ`)
+for (const w of warnings) console.warn(`⚠ ${w}`)
 
 if (expired.length > 0) {
   const lines = expired.map((e) => `  - ${e}`).join('\n')

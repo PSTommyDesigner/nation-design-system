@@ -1,7 +1,7 @@
 name: date-picker
 thaiName: ตัวเลือกวันที่
 requestedBy: One CMS
-status: proposed
+status: accepted
 submitted: 2026-11-12
 expires: 2026-12-12
 problem: >-
@@ -10,4 +10,4 @@ problem: >-
 triedInstead: Dropdown เป็นรายการค่าคงที่ เลือกวันจากปฏิทินไม่ได้ · TextField ให้พิมพ์เอง ผิดรูปแบบง่ายและเลือกช่วงไม่ได้
 figma: ดูช่องในหน้า Dashboard ของไฟล์ Figma One CMS
 pr:
-notes: ต้องรองรับปีพุทธศักราช และต้องตัดสินว่าบนมือถือใช้ปฏิทินของระบบเองหรือแผ่นเลื่อนของเบราว์เซอร์
+notes: ต้องรองรับปีพุทธศักราช และต้องตัดสินว่าบนมือถือใช้ปฏิทินของระบบเองหรือแผ่นเลื่อนของเบราว์เซอร์ · รับเมื่อ 2026-11-27 เพราะบล็อก Dashboard ของ One CMS อยู่ งานใหญ่กว่าตัวอื่น ควรทำหลัง stat-card กับ breadcrumb
