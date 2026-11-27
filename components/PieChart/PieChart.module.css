@@ -202,12 +202,15 @@
 /* ป้ายยอดรวมกับคำอธิบายสีใช้ preset meta/caption */
 .totalLabel,
 .legend {
-  font-family: var(--ntg-typography-font-family-caption);
-  font-size: var(--ntg-typography-font-size-caption);
-  font-weight: var(--ntg-typography-font-weight-caption);
-  line-height: var(--ntg-typography-line-height-caption);
-  letter-spacing: var(--ntg-typography-letter-space-caption);
-  color: var(--ntg-chart-color-axis-text);
+  /* เดิมใช้ preset caption (12) สีระดับป้ายแกน อ่านยากเมื่อ legend เป็นข้อมูลหลักของกราฟ
+     เปลี่ยนเป็น body-sm (14) สี text general text (เจอบน ATS ผู้ใช้ขอ 2026-11-27)
+     ⚠️ ชุด _pie-chart-legend-item ใน Figma ยังเป็นแบบเดิม ต้องตามไปแก้ให้ตรง */
+  font-family: var(--ntg-typography-font-family-body-sm);
+  font-size: var(--ntg-typography-font-size-body-sm);
+  font-weight: var(--ntg-typography-font-weight-body-sm);
+  line-height: var(--ntg-typography-line-height-body-sm);
+  letter-spacing: var(--ntg-typography-letter-space-body-sm);
+  color: var(--ntg-color-text-general-text);
 }
 
 /* จุดวางคำใบ้ที่ขอบนอกตรงมุมกลางของชิ้น ไม่รับตัวชี้ จึงไม่แย่ง hover ของชิ้น */
