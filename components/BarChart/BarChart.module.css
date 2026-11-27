@@ -325,6 +325,9 @@
 /* ตารางสำหรับโปรแกรมอ่านหน้าจอ ซ่อนจากสายตาแต่ยังอยู่ใน accessibility tree (รูปแบบ visually-hidden มาตรฐาน) */
 .srOnly {
   position: absolute;
+  /* display: block บังคับให้ตารางหดตาม width 1px ด้วย ไม่งั้น TABLE ใช้ความกว้างเนื้อหา
+     แล้วดันหน้าให้เลื่อนข้างได้บนจอแคบ (เจอใน ATS 2026-11-27) */
+  display: block;
   width: 1px;
   height: 1px;
   padding: 0;
