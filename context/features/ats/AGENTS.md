@@ -57,7 +57,7 @@
 - NEEDS CLARIFICATION: the system has no component for a slot like this. `Button` and `Tag` set their own height and font, so neither can be square with a 12 text. The slot is built in `src/ats.module.css` from tokens only, every value taken from the drawing. The design system team has to decide whether it becomes a component.
 - A table whose rows open another page MUST set `stretchToRow: true` on the column that already holds the `LinkButton`, one column per table, and MUST NOT put an onClick on the `tr` (added to `Table` 2026-11-27 from the candidate `table-row-click`; see `components/Table/README.md`). The pressable thing stays the link itself, so the keyboard and screen readers keep working
 - The division list MUST be the ntgds `Table` on desktop and mobile (set by the user 2026-11-26: every project under the Nation Group brand uses ntgds, no hand-made rows). Columns: ฝ่าย (a `LinkButton` that opens page 2 for that division, the row header), บริษัท, ขึ้นแล้วเทียบเป้า (the count with a `ProgressBar`), สถานะ (a `Badge`). The caption names the group and the month. It is sorted from most at risk and shows the first 5
-- The company filter is a row of `Tag` sm pill brand, one choice at a time. The chosen tag is primary, the others secondary with default gray
+- The company filter is a row of `Tag` lg pill brand, one choice at a time. The chosen tag is primary, the others secondary with default gray. Size lg on every filter tag, set by the user on 27 Nov 2569
 - NEEDS CLARIFICATION: `Tag` has no selected state for a single choice. Primary on the chosen tag is a stand-in
 
 ### Navigation in the prototype
@@ -113,9 +113,9 @@
 - NEEDS CLARIFICATION: ntgds has no illustration for an error page. The prototype shows the error-circle `Icon` at size 2xl
 
 ## Components
-- Page 1: Badge pill sm (status and sample data), Button neutral secondary xs (จัดการ role), Dropdown md (month), Tag pill sm brand (company filter), ProgressBar sm and xs, BarChart, LinkButton neutral md (ดูทั้ง)
+- Page 1: Badge pill sm (status and sample data), Button neutral secondary xs (จัดการ role), Dropdown md (month), Tag pill lg brand (company filter), ProgressBar sm and xs, BarChart, LinkButton neutral md (ดูทั้ง)
 - Page 2: Dropdown md, Badge pill sm, ProgressBar sm, BarChart (bars and a line)
-- Page 3: Tag pill sm brand (Phase filter, and the closable this-month filter), Dropdown md (company, division), LinkButton (ดูอีก), Banner warning md (no app matches)
+- Page 3: Tag pill lg brand (Phase filter, and the closable this-month filter), Dropdown md (company, division), LinkButton (ดูอีก), Banner warning md (no app matches)
 - Page 4: Badge pill md, Icon (check in the path)
 - Page 5: TextField md, Button brand primary md, Dropdown sm, Toast through ToastStack, TextField md with error, RadioGroup md, Button neutral secondary and brand primary md full width
 - Error page: Icon 2xl, Button brand primary and neutral secondary lg full width
