@@ -27,8 +27,9 @@
  *   1 ใน @supports  ตัวเลขทดสอบว่าเบราว์เซอร์รองรับ tan() กับ atan2() ไม่ใช่ขนาด
  *
  * โหมด legend ข้างวง (.end กับ .fit)
- *   เส้นผ่านศูนย์กลาง --pc-dd = max(diameter-xs, ความสูง legend) ความสูง legend รอบ SSR ประมาณจาก
- *   จำนวนแถว x max(ความสูงบรรทัด caption, จุด 12) + ช่องระหว่างแถว x (แถว - 1) หลังติดตั้งใช้ค่าที่วัดจริง
+ *   เส้นผ่านศูนย์กลาง --pc-dd = max(diameter ของ size, ความสูง legend) พื้นต่ำสุดเดิมเป็น xs
+ *   (ผู้ใช้เลือก 2026-11-13) เปลี่ยนเป็นขนาดตาม size เพื่อให้ขยายวงได้ (ผู้ใช้ขอ 2026-11-27 บน ATS)
+ *   ความสูง legend รอบ SSR ประมาณจาก จำนวนแถว x max(ความสูงบรรทัด body-sm, จุด 12) + ช่องระหว่างแถว x (แถว - 1) หลังติดตั้งใช้ค่าที่วัดจริง
  *   ความหนา --pc-tt = --pc-dd x (thickness / diameter ของ size) CSS หารความยาวด้วยความยาวตรง ๆ ยังไม่ได้
  *   จึงใช้ tan(atan2(thickness, diameter)) ซึ่งได้อัตราส่วนเป็นตัวเลขไม่มีหน่วย เบราว์เซอร์ที่ไม่รองรับ
  *   (ก่อน Chrome 111, Safari 15.4, Firefox 108) ใช้ความหนาตาม token ของ size แทน
@@ -113,10 +114,10 @@
 /* ── วงยืดตาม legend (เฉพาะโหมด .end ที่เปิด legend) ── */
 .fit {
   --pc-legend-est: calc(
-    var(--pc-rows) * max(var(--ntg-typography-line-height-caption), var(--ntg-size-space-s2-xs))
+    var(--pc-rows) * max(var(--ntg-typography-line-height-body-sm), var(--ntg-size-space-s2-xs))
       + (var(--pc-rows) - 1) * var(--ntg-size-space-s1-lg)
   );
-  --pc-dd: max(var(--ntg-chart-pie-diameter-xs), var(--pc-legend-h, var(--pc-legend-est)));
+  --pc-dd: max(var(--pc-d), var(--pc-legend-h, var(--pc-legend-est)));
 }
 @supports (scale: tan(atan2(1, 1))) {
   .fit { --pc-tt: calc(var(--pc-dd) * tan(atan2(var(--pc-t), var(--pc-d)))); }
