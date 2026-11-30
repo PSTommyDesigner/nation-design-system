@@ -117,6 +117,9 @@
 - Two buttons at full width: ลองใหม่ (brand primary lg with the refresh icon) loads the same page again, กลับหน้าแรก (neutral secondary lg with the home icon) goes to page 1
 - NEEDS CLARIFICATION: ntgds has no illustration for an error page. The prototype shows the error-circle `Icon` at size 2xl
 
+### Desktop layout width (user set 2026-11-30)
+- On desktop every page caps its content width at token `--ntg-grid-breakpoint-desktop` and centers it; no page is full-bleed and no page uses a narrower cap than the others
+
 ## Components
 - Page 1: Badge pill sm (status and sample data), Button neutral secondary xs (จัดการ role), Dropdown md (month), Tag pill lg brand (company filter), ProgressBar sm and xs, PieChart (apps by Phase), BarChart (page 2 only), LinkButton neutral md (ดูทั้ง)
 - Page 2: Dropdown md, Badge pill sm, ProgressBar sm, BarChart (bars and a line)
