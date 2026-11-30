@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "build:entry": "node scripts/generate-entry.mjs",
     "build": "npm run build:entry && npm run tokens:build && vite build",
+    "prepare": "npm run build",
     "prepack": "npm run build",
     "verify:entry": "node scripts/generate-entry.mjs --check",
     "verify:package": "node scripts/check-package.mjs",
