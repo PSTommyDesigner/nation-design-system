@@ -17,8 +17,24 @@ const NEVER = [/^context\//, /^docs\//, /^candidates\//, /^scripts\//, /^prototy
 
 // --ignore-scripts เพราะ prepack เรียก build ซึ่งพิมพ์ข้อความปนลงมาจน JSON พัง
 // ด่านนี้ดูว่าอะไรจะหลุดออกไป ไม่ได้ดูว่า dist สร้างครบไหม จึงไม่ต้อง build ซ้ำ
+// สคริปต์ prepare ของ package ถูกเรียกระหว่าง npm pack และพิมพ์ข้อความปนลงมา
+// (--ignore-scripts ก็ยังกันไม่อยู่ในบาง npm) ข้อความบางบรรทัดขึ้นต้นด้วย [ เช่น [unplugin:dts]
+// จึงไล่หาบรรทัดที่ขึ้นต้นด้วย [ จากท้ายมาหน้า แล้วลอง parse จนกว่าจะได้ JSON จริง
 const raw = execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
-const info = JSON.parse(raw.slice(raw.indexOf('[')))[0]
+const starts = [...raw.matchAll(/^\[/gm)].map((m) => m.index).reverse()
+let info = null
+for (const i of starts) {
+  try {
+    const parsed = JSON.parse(raw.slice(i))
+    if (Array.isArray(parsed) && parsed[0]?.files) { info = parsed[0]; break }
+  } catch {}
+}
+if (!info) {
+  console.error('✗ อ่านรายการไฟล์จาก npm pack ไม่ได้ ผลที่ได้ไม่มี JSON ที่ใช้ได้')
+  console.error(raw.slice(-400))
+  process.exit(1)
+}
+
 const files = info.files.map((f) => f.path)
 
 const outside = files.filter((f) => !ALWAYS.has(f) && !ALLOWED_PREFIXES.some((p) => f.startsWith(p)))
