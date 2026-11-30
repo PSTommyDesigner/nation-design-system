@@ -67,20 +67,21 @@
     "*.css"
   ],
   "files": [
-    "dist"
+    "dist",
+    "components",
+    "!components/AGENTS.md",
+    "!components/**/AGENTS.md",
+    "!components/**/CLAUDE.md",
+    "tokens/output",
+    "index.ts"
   ],
   "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    },
-    "./components/*": {
-      "types": "./dist/components/*/index.d.ts",
-      "import": "./dist/components/*/index.js"
-    },
+    ".": "./index.ts",
+    "./components/*": "./components/*/index.ts",
     "./styles.css": "./dist/styles.css",
     "./tokens.css": "./dist/tokens.css",
     "./typography.css": "./dist/typography.css",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./tokens/output/*": "./tokens/output/*"
   }
 }

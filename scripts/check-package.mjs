@@ -8,8 +8,11 @@
 import { execFileSync } from 'node:child_process'
 
 // npm ใส่สามไฟล์นี้ให้เสมอ ไม่ว่าจะตั้ง files ว่าอะไร
-const ALWAYS = new Set(['package.json', 'README.md', 'LICENSE'])
-const ALLOWED_PREFIX = 'dist/'
+const ALWAYS = new Set(['package.json', 'README.md', 'LICENSE', 'index.ts'])
+// ชั่วคราว (ขั้น 1.5): เปิดซอร์สของระบบดีไซน์จนกว่า dist จากขั้น 2 ถึง 4 จะมาจริง
+// เพราะ files: ["dist"] เฉย ๆ ทำให้ติดตั้งจาก git แล้วได้แพ็กเกจเปล่า ATS ใช้งานไม่ได้ (ผู้ใช้ตัดสิน 2026-11-30)
+// เมื่อ dist เสร็จ ให้เหลือ 'dist/' อย่างเดียวและเอา components กับ tokens/output ออกจาก files
+const ALLOWED_PREFIXES = ['dist/', 'components/', 'tokens/output/']
 // ตาข่ายชั้นสอง เผื่อ files ถูกแก้จนรั่ว ชื่อพวกนี้ต้องไม่โผล่ในแพ็กเกจเด็ดขาด
 const NEVER = [/^context\//, /^docs\//, /^candidates\//, /^scripts\//, /^prototype\//, /^\.storybook\//, /^foundations\//, /^molecules\//, /^organisms\//, /^tokens\/figma/, /^\.env/, /AGENTS\.md$/, /CLAUDE\.md$/]
 
@@ -17,7 +20,7 @@ const raw = execFileSync('npm', ['pack', '--dry-run', '--json'], { encoding: 'ut
 const info = JSON.parse(raw)[0]
 const files = info.files.map((f) => f.path)
 
-const outside = files.filter((f) => !ALWAYS.has(f) && !f.startsWith(ALLOWED_PREFIX))
+const outside = files.filter((f) => !ALWAYS.has(f) && !ALLOWED_PREFIXES.some((p) => f.startsWith(p)))
 const forbidden = files.filter((f) => NEVER.some((re) => re.test(f)))
 
 if (forbidden.length > 0) {
@@ -26,9 +29,9 @@ if (forbidden.length > 0) {
   process.exit(1)
 }
 if (outside.length > 0) {
-  console.error(`✗ แพ็กเกจมีไฟล์นอก ${ALLOWED_PREFIX} ${outside.length} ไฟล์ ต้องอยู่ใน files ของ package.json เท่านั้น`)
+  console.error(`✗ แพ็กเกจมีไฟล์นอกโฟลเดอร์ที่อนุญาต (${ALLOWED_PREFIXES.join(', ')}) ${outside.length} ไฟล์`)
   for (const f of outside.slice(0, 20)) console.error(`  - ${f}`)
   process.exit(1)
 }
 const mb = (info.unpackedSize / 1024 / 1024).toFixed(1)
-console.log(`✓ แพ็กเกจมี ${files.length} ไฟล์ ${mb} MB อยู่ใน ${ALLOWED_PREFIX} ทั้งหมด ไม่มีเอกสารภายในหลุด`)
+console.log(`✓ แพ็กเกจมี ${files.length} ไฟล์ ${mb} MB อยู่ในโฟลเดอร์ที่อนุญาตทั้งหมด (${ALLOWED_PREFIXES.join(', ')}) ไม่มีเอกสารภายในหลุด`)
