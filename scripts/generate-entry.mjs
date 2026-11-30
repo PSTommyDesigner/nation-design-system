@@ -32,7 +32,9 @@ const header = `/**
  *    และโหลดฟอนต์ Prompt กับ Sarabun เอง ไลบรารีไม่โหลดฟอนต์ให้
  */
 `
-const body = names.map((n) => `export * from './components/${n}';`).join('\n')
+// ลงท้ายด้วย /index.js เพราะไฟล์ .d.ts ที่ build ออกมาจะคัดลอกเส้นทางนี้ไปตรง ๆ
+// โปรเจกต์ที่ตั้ง moduleResolution เป็น nodenext ต้องการเส้นทางเต็ม ไม่งั้นหา type ที่รากไม่เจอ
+const body = names.map((n) => `export * from './components/${n}/index.js';`).join('\n')
 const content = `${header}${body}\n`
 
 if (CHECK) {

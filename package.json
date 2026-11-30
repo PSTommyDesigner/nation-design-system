@@ -11,6 +11,8 @@
     "tokens:verify": "node scripts/verify-figma-sync.mjs",
     "typecheck": "tsc --noEmit",
     "build:entry": "node scripts/generate-entry.mjs",
+    "build": "npm run build:entry && npm run tokens:build && vite build",
+    "prepack": "npm run build",
     "verify:entry": "node scripts/generate-entry.mjs --check",
     "verify:package": "node scripts/check-package.mjs",
     "tokens:sync": "npm run tokens:pull && npm run tokens:build",
@@ -45,13 +47,15 @@
     "@storybook/react-vite": "^10.6.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
     "design-system-documentation-schema": "github:somerandomdude/design-system-documentation-schema",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "storybook": "^10.6.2",
     "style-dictionary": "^4.3.0",
     "typescript": "^6.0.3",
-    "vite": "^8.3.4"
+    "vite": "^8.3.4",
+    "vite-plugin-dts": "^5.1.2"
   },
   "peerDependencies": {
     "react": "^18.2.0 || ^19.0.0",
@@ -67,21 +71,20 @@
     "*.css"
   ],
   "files": [
-    "dist",
-    "components",
-    "!components/AGENTS.md",
-    "!components/**/AGENTS.md",
-    "!components/**/CLAUDE.md",
-    "tokens/output",
-    "index.ts"
+    "dist"
   ],
   "exports": {
-    ".": "./index.ts",
-    "./components/*": "./components/*/index.ts",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./components/*": {
+      "types": "./dist/components/*/index.d.ts",
+      "import": "./dist/components/*/index.js"
+    },
     "./styles.css": "./dist/styles.css",
     "./tokens.css": "./dist/tokens.css",
     "./typography.css": "./dist/typography.css",
-    "./package.json": "./package.json",
-    "./tokens/output/*": "./tokens/output/*"
+    "./package.json": "./package.json"
   }
 }
