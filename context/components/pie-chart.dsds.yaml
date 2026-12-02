@@ -160,8 +160,11 @@ sections:
       - term: Root
         definition: >-
           A figure, as wide as its content, named by a visually hidden figcaption with summary. Inside, the donut, the
-          legend and the table toggle in a column with a gap of --ntg-size-space-s2-sm (16), aligned to the start.
-          Beside it is the hidden data table.
+          legend and the table toggle in a column with a gap of --ntg-size-space-s2-sm (16). With the legend below the
+          donut the donut is centered and each legend row stretches to the figure's width, category name at the start
+          and value at the end (user decision 2026-12-02 from ATS on mobile; the Figma component still aligns both to
+          the start). showLegendValue puts the value with its unit before the percent (user decision 2026-12-02, not in
+          Figma yet). Beside it is the hidden data table.
       - term: Donut
         definition: >-
           A square --ntg-chart-pie-diameter-<size> wide (96, 128, 160, 192, 224). Slices are SVG paths computed in code

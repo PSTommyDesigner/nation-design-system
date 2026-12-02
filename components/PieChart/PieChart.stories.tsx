@@ -60,7 +60,7 @@ export default meta
 type Story = StoryObj<typeof PieChart>
 
 const controls = {
-  controls: { include: ['summary', 'size', 'maxSlices', 'otherLabel', 'total', 'totalLabel', 'unit', 'showLegend', 'legendPlacement', 'showTableToggle'] },
+  controls: { include: ['summary', 'size', 'maxSlices', 'otherLabel', 'total', 'totalLabel', 'unit', 'showLegend', 'showLegendValue', 'legendPlacement', 'showTableToggle'] },
 }
 
 export const Default: Story = {
@@ -126,6 +126,16 @@ export const Paired: Story = {
 }
 
 // ── ตำแหน่ง legend (แกน legend-placement ของ pie-chart) ─────────
+export const LegendBottomValue: Story = {
+  name: 'Legend ใต้วง มีจำนวน',
+  args: { legendPlacement: 'bottom', showLegendValue: true, showTableToggle: false, size: 'lg' },
+  render: (args) => <div style={{ width: 320 }}><PieChart {...args} /></div>,
+  parameters: {
+    ...controls,
+    docs: { section: 'ตำแหน่ง legend', description: { story: 'legendPlacement bottom ในกล่องกว้าง 320: วงอยู่กลางกล่อง แถว legend กว้างเต็มกล่อง ชื่อหมวดซ้าย จำนวนพร้อมหน่วยและ % ขวา (showLegendValue) ผู้ใช้ตั้ง 2026-12-02 จาก ATS บนจอมือถือ' } },
+  },
+}
+
 export const LegendEnd: Story = {
   name: 'Legend ข้างวง',
   args: { legendPlacement: 'end', size: 'md' },

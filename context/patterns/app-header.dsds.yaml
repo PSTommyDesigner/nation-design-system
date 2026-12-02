@@ -1,6 +1,10 @@
 # App header in DSDS 0.23 format (a pattern is kind: entry)
 # Recorded from the ATS prototype page 1 ภาพรวม, approved by the user 2026-11-24
 # Raised to must on 2026-11-25: all 7 ATS pages repeat it the same way. Still one project, so when-to-use stays should
+# NEEDS CLARIFICATION (2026-12-02): ATS now also has the app's short and full name beside the logo, a main menu
+# (Button pill sm, brand primary for the current page, as the One CMS header) and an Avatar md that opens a user menu
+# (user decision, see context/features/ats/AGENTS.md). The "at most two actions" rule below predates that; revise the
+# pattern together with the collapsible-menu candidate
 
 kind: entry
 id: app-header

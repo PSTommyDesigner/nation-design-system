@@ -251,7 +251,15 @@
   border-radius: 50%;
   background-color: var(--pc-color);
 }
-.legendValue { color: var(--ntg-color-text-general-heading); }
+.legendValue { color: var(--ntg-color-text-general-heading); white-space: nowrap; }
+
+/* legend ใต้วง (ทุกโหมดที่ไม่ใช่ .end): วงอยู่กลางกล่อง แถวคำอธิบายสีกว้างเต็มกล่อง ชื่อหมวดชิดซ้าย ค่าชิดขวา
+   (ผู้ใช้ตั้ง 2026-12-02 จากหน้าภาพรวมของ ATS บนจอมือถือ ซึ่งวงชิดซ้ายในกล่องกว้างดูไม่สมดุล)
+   ⚠️ pie-chart ใน Figma ที่ legend-placement=bottom ยังชิดซ้ายทั้งวงและ legend ต้องตามไปแก้ให้ตรง */
+.root:not(.end) .chart { align-items: center; align-self: stretch; }
+.root:not(.end) .legend { align-self: stretch; }
+.root:not(.end) .legendLabel { flex: 1 1 auto; min-width: 0; }
+.root:not(.end) .legendValue { text-align: end; }
 
 /* ตารางสำหรับโปรแกรมอ่านหน้าจอ ซ่อนจากสายตาแต่ยังอยู่ใน accessibility tree (รูปแบบ visually-hidden มาตรฐาน) */
 .srOnly {

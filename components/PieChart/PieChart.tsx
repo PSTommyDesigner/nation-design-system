@@ -126,6 +126,11 @@ export interface PieChartProps extends Omit<React.HTMLAttributes<HTMLElement>, '
   /** แสดงคำอธิบายสี ตรงกับ property `show-legend` ใน Figma ค่าเริ่มต้น true */
   showLegend?: boolean;
   /**
+   * แสดงจำนวนพร้อมหน่วยหน้าสัดส่วนในแถวคำอธิบายสี เช่น "43 แอป 32%" แทน "32%" อย่างเดียว ค่าเริ่มต้น false
+   * ใช้เมื่อ legend เป็นข้อมูลหลักของกราฟและไม่มีตารางให้ดู (ผู้ใช้ตั้ง 2026-12-02 จาก ATS) ⚠️ ยังไม่มีใน Figma
+   */
+  showLegendValue?: boolean;
+  /**
    * ตำแหน่งคำอธิบายสี ตรงกับแกน `legend-placement` ใน Figma ค่าเริ่มต้น `bottom` (ใต้วง)
    * `end` วางวงซ้าย legend ขวา วงยืดให้สูงเท่า legend แต่ไม่เล็กกว่าขนาดตาม `size` ความหนาวงเป็นสัดส่วนเดิมของ `size`
    * ตัวเลขกลางวงยังใช้ preset title ตาม `size` ปิด legend แล้ววงกลับไปใช้ขนาดตาม `size`
@@ -304,6 +309,7 @@ export function PieChart({
   categoryLabel = 'หมวด',
   valueLabel = 'จำนวน',
   showLegend = true,
+  showLegendValue = false,
   showTableToggle = true,
   legendPlacement = 'bottom',
   className,
@@ -542,8 +548,8 @@ export function PieChart({
                   onPointerLeave={() => setLegendIndex((l) => (l === i ? null : l))}
                 >
                   <span className={styles.dot} />
-                  <span>{s.label}</span>
-                  <span className={styles.legendValue}>{pct(s)}</span>
+                  <span className={styles.legendLabel}>{s.label}</span>
+                  <span className={styles.legendValue}>{showLegendValue ? `${withUnit(s.value, unit)} ${pct(s)}` : pct(s)}</span>
                 </li>
               ))}
             </ul>
