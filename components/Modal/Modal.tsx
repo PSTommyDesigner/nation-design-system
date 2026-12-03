@@ -72,6 +72,11 @@ interface ModalBaseProps
    * ใช้กับหน้าเอกสารหรือภาพตัวอย่างเท่านั้น ห้ามใช้ในหน้าจริง เพราะไม่กั้นหน้าข้างหลังและไม่กักโฟกัส ค่าเริ่มต้น false
    */
   still?: boolean;
+  /**
+   * ให้เนื้อหาใน body เลื่อนในตัวเอง แทนที่ body จะเลื่อน: body กลายเป็นคอลัมน์ ลูกยืดเต็มความสูงที่เหลือของกล่อง
+   * ใช้เมื่อ body มีพื้นที่เลื่อนชิ้นเดียว เช่น Table ที่เปิด stickyHeader จะได้เห็นกรอบกับหัวตารางตลอดเวลาที่เลื่อน ค่าเริ่มต้น false
+   */
+  contentScroll?: boolean;
 }
 
 interface ModalWithHeader {
@@ -158,6 +163,7 @@ export function Modal(props: ModalProps) {
     closeOnBackdrop = true,
     initialFocusRef,
     still = false,
+    contentScroll = false,
     className,
     'aria-label': ariaLabel,
     ...rest
@@ -360,7 +366,7 @@ export function Modal(props: ModalProps) {
           />
         )
       )}
-      {children != null && <div className={cx(styles.body, 'ntg-typography-body-md')}>{children}</div>}
+      {children != null && <div className={cx(styles.body, contentScroll && styles.contentScroll, 'ntg-typography-body-md')}>{children}</div>}
       {footer != null && <div className={styles.footer}>{footer}</div>}
     </dialog>
   );

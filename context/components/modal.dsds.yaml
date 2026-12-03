@@ -16,7 +16,7 @@ description: >-
 
 metadata:
   owner: Nation Design System team
-  updated: {date: 2026-10-28}
+  updated: {date: 2026-12-03}
   tags: [overlay]
   status: {status: beta}
   aliases: [modal]
@@ -218,6 +218,13 @@ traits:
     kind: boolean
     id: closeOnBackdrop
     description: A click on the backdrop calls onClose. Code only. Default true.
+  - traitType: variant
+    kind: boolean
+    id: contentScroll
+    description: >-
+      The body stops scrolling and becomes a column whose single child fills the remaining height and scrolls by itself.
+      For a Table with stickyHeader, so its frame and header row stay in view while the rows scroll. Code only. Default false.
+      Added 2026-12-03 for ATS, where a 26-row table in a modal scrolled its frame's top and bottom edges out of view.
   - traitType: variant
     kind: boolean
     id: still

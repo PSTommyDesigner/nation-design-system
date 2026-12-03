@@ -136,6 +136,21 @@
   overscroll-behavior: contain;
 }
 
+/*
+ * contentScroll: body ไม่เลื่อนเอง แต่เป็นคอลัมน์ให้ลูกชิ้นเดียวยืดเต็มความสูงที่เหลือแล้วเลื่อนในตัวเอง
+ * ใช้กับ Table ที่เปิด stickyHeader กรอบกับหัวตารางจึงอยู่ในจอตลอด (ก่อนหน้านี้ body เลื่อนพาขอบบนล่างของกรอบตารางหลุดจอ)
+ * ต้องทำที่นี่ เพราะความสูงของ body มาจาก flex ของกล่อง ลูกใช้ max-block-size เป็น % ไม่ได้
+ */
+.body.contentScroll {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.body.contentScroll > * {
+  flex: 1 1 auto;
+  min-block-size: 0;
+}
+
 /* ═══ ท้าย ═════════════════════════════════════════════════ */
 .footer {
   display: flex;
