@@ -17,7 +17,7 @@ description: >-
 
 metadata:
   owner: Nation Design System team
-  updated: {date: 2026-10-27}
+  updated: {date: 2026-12-03}
   tags: [feedback]
   status: {status: beta}
   aliases: [toast]
@@ -246,7 +246,15 @@ sections:
           Its layer is --ntg-layer-notification (400), the highest layer in the system.
           An app with a higher layer overrides it from an outer element with the component's own --ts-layer custom property, never by editing the component files.
       # components/Toast/README.md names the override --toast-layer, but Toast.base.css and Toast.module.css read --ts-layer
-      # NEEDS CLARIFICATION: Figma page 19 (Toast Information), docs/19-toasts-banners.md section 4.9 and components/Toast/README.md say toasts sit at the bottom center on mobile, narrower than 768px (--ntg-grid-breakpoint-tablet-v), stretched to the screen width minus --ntg-toast-padding-<size> on each side. Toast.base.css and Toast.module.css have no @media rule today, so the stack stays at the bottom right at the desktop width on every screen. Is the mobile layout still wanted, and should the code add it back?
+          Narrower than 768px (--ntg-grid-breakpoint-tablet-v, written as a number because a media query can't read a variable)
+          the viewport also holds the start edge at --ntg-toast-padding-md, so the stack sits at the bottom center and
+          stretches to the screen width minus that padding on each side, and each toast in it stretches to the stack
+          instead of its desktop width. Added to Toast.base.css on 2026-12-03 after a 360 wide toast overflowed
+          a 320 to 375 screen in ATS; Figma page 19 (Toast Information), docs/19-toasts-banners.md section 4.9
+          and components/Toast/README.md described this layout already.
+          An app that wants the stack elsewhere, such as the top right, overrides the inset of the viewport through className
+          and keeps the padding tokens (ATS does this, see context/features/ats/AGENTS.md).
+          NEEDS CLARIFICATION: should ToastStack take a placement prop instead of a className override?
       - term: Stack list
         definition: >-
           An ordered list (ol) named by the label prop, with --ntg-size-space-s1-lg between toasts. It shows the last
