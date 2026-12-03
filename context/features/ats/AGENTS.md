@@ -27,7 +27,7 @@
 - On desktop: the month field and the company filter share one row, the number boxes sit on one row with the overview box twice as wide, a chart and a list sit side by side in two equal columns, and form pages (page 5, เพิ่มผู้ใช้, the error page) are at most `--ntg-grid-breakpoint-tablet-v` (768) wide. On mobile everything stacks in one column with number boxes two to a row
 - NEEDS CLARIFICATION: the desktop layout came from the mobile wireframes, there is no desktop wireframe on the board yet
 - Every page has the ATS header from the pattern `app-header`: the logo at the start, which goes back to page 1 ภาพรวม (set by the user 2026-11-24). Since 2026-12-02 (set by the user) the start also shows the short name ATS (`title-xl`) with the full name AI Adoption Tracker System (`body-xs`, supporting text) under it, the full name only from 768 (`--ntg-grid-breakpoint-tablet-v`) so the logo stays under about 140 wide on mobile. The end holds, `--ntg-size-space-s1-sm` apart: the sample data badge (prototype only), the main menu, then the user's avatar. Logo and end are `--ntg-size-space-s2-sm` apart (pattern anatomy)
-- Main menu (set by the user 2026-12-02, revised the same day): two buttons, "ภาพรวม" (page 1 and its child pages 2, 3, 4) and, for the admin role only, "แอดมิน" (page 5 and เพิ่มผู้ใช้). It follows the One CMS header menu: `Button` pill sm, brand primary for the current page (with `aria-current="page"`), neutral tertiary for the rest, no icons. Below 448 (the mobile container query) the two buttons collapse into one `IconButton` `menu` (neutral secondary semi-rounded md, 40 high like the avatar; revised from tertiary the same day) beside the avatar that opens the same two items as a menu panel, until the `collapsible-menu` candidate exists
+- Main menu (set by the user 2026-12-02, revised the same day and on 2026-12-03): three buttons, "ภาพรวม" (page 1 and page 2), "โปรเจกต์ทั้งหมด" (page 3 and page 4, added 2026-12-03 so the project list is a page of its own) and, for the admin role only, "แอดมิน" (page 5 and เพิ่มผู้ใช้). It follows the One CMS header menu: `Button` pill sm, brand primary for the current page (with `aria-current="page"`), neutral tertiary for the rest, no icons. Below 448 (the mobile container query) the two buttons collapse into one `IconButton` `menu` (neutral secondary semi-rounded md, 40 high like the avatar; revised from tertiary the same day) beside the avatar that opens the same two items as a menu panel, until the `collapsible-menu` candidate exists
 - Logo block (revised by the user 2026-12-02): logo and names `--ntg-size-space-s2-xs` (12) apart, short name `title-md`, full name `body-sm`
 - Avatar menu (set by the user 2026-12-02, revised the same day): `Avatar` md is the button (initials from the username in the token; the person icon when there is no username), `aria-haspopup="menu"`. It opens a panel built with the `Dropdown` md panel tokens (offset `panel-offset-md`, radius `dropdown-radius-md`, border general primary, shadow bottom-md, rows `row-height-md` high with `row-padding-x-md`, `gap-md`, icons `icon-md`, text `body-md`, hover general primary-hover, current page brand primary-alt like a selected option): `AvatarLabel` md with the username, employee id and role (`row-height-supporting-md`), a `Divider`, then "ออกจากระบบ" only (real app only, required by the central AUTH rules). Nothing else goes in this menu. Escape or a press outside closes it. The same panel (`PopMenu` in the ATS code) serves the mobile main-menu button. NEEDS CLARIFICATION: ntgds has no menu component; this panel is a candidate for one, and the `app-header` pattern still describes the 2026-11-24 header with at most two actions
 - Page 5 is now "แอดมิน" (set by the user 2026-12-02): breadcrumb ภาพรวม › แอดมิน, title แอดมิน, then `Tabs` segmented md (the group frame carries the stroke and radius of segmented-tab-group, asked by the user the same day) with three tabs that each have their own URL (`/admin/roles`, `/admin/targets`, `/admin/system`): จัดการสิทธิ์ (the former จัดการ role list with the เพิ่มผู้ใช้ button), กำหนดเป้าหมาย (the monthly target per division), ตั้งค่าระบบ (for now only the sync trigger cooldown). The former ค่าตั้ง page is split into the last two tabs; the old URLs `/roles` and `/settings` still open the matching tab
@@ -82,37 +82,22 @@
 - NEEDS CLARIFICATION: the wireframe marks a month that reached the target with a darker bar. `BarChart` can't color one bar, so the target line stands in
 - The app list MUST put apps first in production this month first, then apps not in production yet from the Phase closest to production, then apps from earlier months, newest first. Each row shows the current step or the production date, and opens page 4
 
-### Page 3 รายการแอป
-- Opens from "<n> / 80 แอป" on page 1 (filtered to apps first in production this month) or from a P1 to P4 row (filtered to that Phase). The line under the title says which one it came from. Breadcrumb: ภาพรวม › รายการแอป
-- Filters: Phase as a row of `Tag` (ทุก Phase, P1 to P4, one at a time, as on page 1), then company and division as `Dropdown` md side by side. The division list follows the chosen company
-- The filter "first in production this month" shows as a closable `Tag` brand primary, so users can see it and take it off
-- Phase is the app's status now and doesn't depend on the month
-- A line above the list says how many apps match and in which Phase, and is announced when it changes (`aria-live` polite)
-- The list is sorted by Phase, then by step, closest to production first. It shows 5 apps, then "ดูอีก" adds 10 at a time
-- IF no app matches THEN show a `Banner` type warning, level section, size md, without a close button, titled "ไม่มีแอปตามตัวกรองนี้", with the action "ล้างตัวกรองทั้งหมด" that clears every filter, in place of the list box and with announce on (UI-1, set by the user 2026-11-25)
+### Page 3 โปรเจกต์ทั้งหมด (renamed from รายการแอป by the user 2026-12-03)
+- A page of its own in the main menu ("โปรเจกต์ทั้งหมด"). It also opens from the production box of page 1 (filtered to the month chosen there) or from a Phase (filtered to that Phase). The line under the title says which one it came from. Breadcrumb: ภาพรวม › โปรเจกต์ทั้งหมด
+- Filters, in this order: the month `Dropdown` md as on page 1 ("ทุกเดือน" or one month: projects first in production in that month; set by the user 2026-12-03 in place of the closable "ขึ้นครั้งแรก <month>" tag) and the Phase row of `Tag` in one `.filters` row (month at the start, tags after it, like page 1), then company and division as `Dropdown` md side by side. The division list follows the chosen company. URL `month=2569-11`; the old `thisMonth=1` links still open as the current month
+- Phase is the project's status now and doesn't depend on the month
+- A line above the list says how many projects match, in which Phase and month, and is announced when it changes (`aria-live` polite)
+- The list is sorted by Phase, then by step, closest to production first, 10 rows a page with `Pagination`
+- IF no project matches THEN show a `Banner` type warning, level section, size md, without a close button, titled "ไม่มีโปรเจกต์ตามตัวกรองนี้", with the action "ล้างตัวกรองทั้งหมด" that clears every filter, in place of the list box and with announce on (UI-1, set by the user 2026-11-25)
 
-### Page 4 รายละเอียดแอป
-- Opens from an app row on page 2 or page 3. The breadcrumb follows the way the user came, and every earlier part goes back to that page with its filters as they were
-- Order: the app name with division and company under it, a `Badge` with the Phase and its name, the current step, the app creator, the path through the Runbook
-- The current step MUST say the step number and name, what it is waiting for and who does it, as the Runbook names them (for example "รอ: IT ลงทะเบียนแอปและใส่ค่า (ขั้น 13)"), and since when it has been on that step. For an app in production it says when it reached production, for P1 that it has no repo yet
-- The app creator shows the name from the employee system and the employee ID. ATS keeps only the ID (DATA-1)
-- The path through the Runbook lists P1 to P4. Done Phases show their step range and the date they ended, the current Phase opens into its steps (P3 lists steps 8 to 15), and later Phases are grey
-- Page 4 MUST NOT have any button that changes an app's status. A line under the path says the status follows GitLab
+### Page 4 รายละเอียดโปรเจกต์
+- Opens from a project row on page 2 or page 3. The breadcrumb follows the way the user came, and every earlier part goes back to that page with its filters as they were
+- Order (set by the user 2026-12-03): the title "โปรเจกต์ <name>" with division and company under it, the timeline, then the current step box and the project creator box side by side on desktop. The Phase `Badge` under the title was removed the same day, because the timeline says it
+- The timeline (the user's drawing, 2026-12-03, replacing the vertical stepper in a box): four equal columns, one per Phase. On desktop each column starts with a `Badge` pill sm "Phase n" with a trailing icon, then the Phase name (`label-md`), the step range of the Instruction or, for the Phase in progress, the current step or the GitLab status line, then the date. Done = family brand primary with `check`; in progress = family yellow primary with `schedule` (the clock) and a pulsing ring (`ats-pulse`: a box-shadow ring growing from 0 to `s1-lg` in warning solid then fading, one cycle = 4 × `motion-duration-slow`, off under prefers-reduced-motion; the system has no token for a looping motion); not yet = family neutral secondary with `close`. A line of `divider-thickness` joins each badge to the next column, coloured by the Phase it leads to (brand solid into a done Phase, warning solid into the Phase in progress, `border-general-primary` into a later Phase). Below 1024 the badges read P1 to P4 and the step range is left out. Dates: P4 = first production, P3 = the staging merge (`stagingMergedAt` from the API, new field `App.stagingDate`), P2 has no date from the API (the prototype shows sample dates). This timeline is a candidate component for the system (NEEDS CLARIFICATION)
+- The current step MUST say the step number and name, what it is waiting for and who does it, as the Runbook names them (for example "รอ: IT ลงทะเบียนแอปและใส่ค่า (ขั้น 13)"), and since when it has been on that step. For a project in production it says when it reached production, for P1 that it has no repo yet
+- The project creator shows the name from the employee system and the employee ID. ATS keeps only the ID (DATA-1)
+- Page 4 MUST NOT have any button that changes a project's status. A line under the boxes says the status follows GitLab
 - NEEDS CLARIFICATION: the names of steps 1, 2, 4, 5, 7 and 17 to 20 are not in the prototype yet. They MUST come from the Project Runbook before the real app is built
-
-### Page 5 จัดการ role (admin only)
-- Opens from the "แอดมิน" button in the header main menu (since 2026-12-02; it was the "จัดการ role" button before). Breadcrumb: ภาพรวม › แอดมิน, then the จัดการสิทธิ์ tab
-- Order: title with the number of users and admins, the search field (`TextField` md with the search icon, label "ค้นหาผู้ใช้"), the "เพิ่มผู้ใช้" button (`Button` brand primary md with the person-add icon), the user list, the rule line
-- Each user row shows the name, the employee ID and a role `Dropdown` sm with ผู้บริหาร and ผู้ดูแล. A change shows a success `Toast` through `ToastStack`
-- Users MUST NOT change their own role, and the last admin MUST NOT be lowered (ROLE-4). The role field of those rows is disabled, with a line under the name saying why
-- Search MUST send its value in the request body, never in the URL (DATA-4)
-- IF an executive opens page 5 THEN show that the page is for admins only, with a button back to page 1
-
-### Page 5 เพิ่มผู้ใช้
-- Breadcrumb: ภาพรวม › แอดมิน › เพิ่มผู้ใช้ (since 2026-12-02)
-- Fields: employee ID (`TextField` md, required, numbers only) and role (`RadioGroup` md, ผู้บริหาร "ดูอย่างเดียว" first and chosen by default, ผู้ดูแล "จัดการ role ได้"). Buttons ยกเลิก (neutral secondary) and เพิ่มผู้ใช้ (brand primary), side by side at full width
-- Errors show under the field and say what is wrong and how to fix it (UI-5): an empty field, an ID that is not 5 digits, an ID not in the employee system, or a person who is already an ATS user
-- After adding, go back to page 5 with a success `Toast`
 
 ### Error page (UI-3)
 - Shown when a whole page can't load, from any page, never a blank page. No breadcrumb
@@ -131,9 +116,9 @@
 - On desktop every page caps its content width at token `--ntg-grid-breakpoint-desktop` and centers it; no page is full-bleed and no page uses a narrower cap than the others
 
 ## Components
-- Page 1: Badge pill sm (status and sample data), Button neutral secondary xs (จัดการ role), Dropdown md (month), Tag pill lg brand (company filter), ProgressBar sm and xs, PieChart (apps by Phase), BarChart (page 2 only), LinkButton neutral md (ดูทั้ง)
+- Page 1: Badge pill sm (status and sample data), Button neutral secondary xs (จัดการ role), Dropdown md (month), Tag semi-rounded md brand (company filter, pill lg until 2026-12-03), ProgressBar sm and xs, PieChart (apps by Phase), BarChart (page 2 only), LinkButton neutral md (ดูทั้ง)
 - Page 2: Dropdown md, Badge pill sm, ProgressBar sm, BarChart (bars and a line)
-- Page 3: Tag pill lg brand (Phase filter, and the closable this-month filter), Dropdown md (company, division), LinkButton (ดูอีก), Banner warning md (no app matches)
+- Page 3: Dropdown md (month, company, division), Tag semi-rounded md brand (Phase filter), LinkButton (ดูอีก), Banner warning md (no app matches)
 - Page 4: Badge pill md, Icon (check in the path)
 - Page 5: TextField md, Button brand primary md, Dropdown sm, Toast through ToastStack, TextField md with error, RadioGroup md, Button neutral secondary and brand primary md full width
 - Error page: Icon 2xl, Button brand primary and neutral secondary lg full width
@@ -156,7 +141,8 @@
 
 ## Content
 - Thai copy, with Buddhist Era years in dates
-- Words: ขึ้นแอป means first reaching production. ฝ่าย is the division in the 2-app target. Phase means a Project Runbook Phase
+- Words: on screen the thing an employee builds is a "โปรเจกต์", never "แอป" (set by the user 2026-12-03, because many are a single feature rather than an app); Instruction step names such as "IT ลงทะเบียนแอป" stay as the Runbook writes them, and this file still says app where it means the data. ขึ้น production means first reaching production. ฝ่าย is the division in the 2-project target. Phase means a Project Runbook Phase
+- Every `Tag` filter in ATS is family brand, shape semi-rounded, size md (set by the user 2026-12-03, replacing pill lg)
 - On screen write "Instruction", not "Runbook", and "Base Instruction" for the whole set of rules, because the Runbook sits inside Base Instruction (set by the user 2026-11-26): "แอปทั้งหมดตาม Phase ของ Instruction", "เส้นทางตาม Instruction". This file still says Runbook where it means the Project Runbook board
 - Write "production" and "staging" as they are. Write "role", not สิทธิ์, for the two ATS roles ผู้บริหาร and ผู้ดูแล
 - Status labels in the division list: เสี่ยง, ยังไม่มี, ขาด 1, ถึงเป้า
