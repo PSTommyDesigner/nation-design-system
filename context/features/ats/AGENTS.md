@@ -84,7 +84,7 @@
 
 ### Page 3 โปรเจกต์ทั้งหมด (renamed from รายการแอป by the user 2026-12-03)
 - A page of its own in the main menu ("โปรเจกต์ทั้งหมด"). It also opens from the production box of page 1 (filtered to the month chosen there) or from a Phase (filtered to that Phase). The line under the title says which one it came from. Breadcrumb: ภาพรวม › โปรเจกต์ทั้งหมด
-- Filters, in this order: the month `Dropdown` md as on page 1 ("ทุกเดือน" or one month: projects first in production in that month; set by the user 2026-12-03 in place of the closable "ขึ้นครั้งแรก <month>" tag) and the Phase row of `Tag` in one `.filters` row (month at the start, tags after it, like page 1), then company and division as `Dropdown` md side by side. The division list follows the chosen company. URL `month=2569-11`; the old `thisMonth=1` links still open as the current month
+- Filters, in this order: the Phase row of `Tag` under the title, then one group of three `Dropdown` md fields: month ("ทุกเดือน" or one month: projects first in production in that month; set by the user 2026-12-03 in place of the closable "ขึ้นครั้งแรก <month>" tag), company and division (regrouped by the user 2026-12-03 afternoon). The division list follows the chosen company. URL `month=2569-11`; the old `thisMonth=1` links still open as the current month
 - Phase is the project's status now and doesn't depend on the month
 - A line above the list says how many projects match, in which Phase and month, and is announced when it changes (`aria-live` polite)
 - The list is sorted by Phase, then by step, closest to production first, 10 rows a page with `Pagination`
@@ -116,9 +116,9 @@
 - On desktop every page caps its content width at token `--ntg-grid-breakpoint-desktop` and centers it; no page is full-bleed and no page uses a narrower cap than the others
 
 ## Components
-- Page 1: Badge pill sm (status and sample data), Button neutral secondary xs (จัดการ role), Dropdown md (month), Tag semi-rounded md brand (company filter, pill lg until 2026-12-03), ProgressBar sm and xs, PieChart (apps by Phase), BarChart (page 2 only), LinkButton neutral md (ดูทั้ง)
+- Page 1: Badge pill sm (status and sample data), Button neutral secondary xs (จัดการ role), Dropdown md (month), Tag semi-rounded lg brand (company filter), ProgressBar sm and xs, PieChart (apps by Phase), BarChart (page 2 only), LinkButton neutral md (ดูทั้ง)
 - Page 2: Dropdown md, Badge pill sm, ProgressBar sm, BarChart (bars and a line)
-- Page 3: Dropdown md (month, company, division), Tag semi-rounded md brand (Phase filter), LinkButton (ดูอีก), Banner warning md (no app matches)
+- Page 3: Tag semi-rounded lg brand (Phase filter), Dropdown md (month, company, division), LinkButton (ดูอีก), Banner warning md (no app matches)
 - Page 4: Badge pill md, Icon (check in the path)
 - Page 5: TextField md, Button brand primary md, Dropdown sm, Toast through ToastStack, TextField md with error, RadioGroup md, Button neutral secondary and brand primary md full width
 - Error page: Icon 2xl, Button brand primary and neutral secondary lg full width
@@ -142,7 +142,7 @@
 ## Content
 - Thai copy, with Buddhist Era years in dates
 - Words: on screen the thing an employee builds is a "โปรเจกต์", never "แอป" (set by the user 2026-12-03, because many are a single feature rather than an app); Instruction step names such as "IT ลงทะเบียนแอป" stay as the Runbook writes them, and this file still says app where it means the data. ขึ้น production means first reaching production. ฝ่าย is the division in the 2-project target. Phase means a Project Runbook Phase
-- Every `Tag` filter in ATS is family brand, shape semi-rounded, size md (set by the user 2026-12-03, replacing pill lg)
+- Every `Tag` filter in ATS is family brand, shape semi-rounded, size lg, and sits directly under the page title (set by the user 2026-12-03 afternoon; the same morning it was md beside the month field). The input fields of a page's filter (month, company, division `Dropdown` md) form one group under the tags: three to a row from 1024, at most `--ntg-grid-breakpoint-tablet-h` wide, `s2-sm` apart; one column below 1024
 - On screen write "Instruction", not "Runbook", and "Base Instruction" for the whole set of rules, because the Runbook sits inside Base Instruction (set by the user 2026-11-26): "แอปทั้งหมดตาม Phase ของ Instruction", "เส้นทางตาม Instruction". This file still says Runbook where it means the Project Runbook board
 - Write "production" and "staging" as they are. Write "role", not สิทธิ์, for the two ATS roles ผู้บริหาร and ผู้ดูแล
 - Status labels in the division list: เสี่ยง, ยังไม่มี, ขาด 1, ถึงเป้า
